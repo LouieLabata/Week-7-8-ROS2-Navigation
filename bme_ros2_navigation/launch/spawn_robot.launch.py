@@ -171,16 +171,16 @@ def generate_launch_description():
         parameters=[{'reference_frame_id': 'odom'}]
     )
 
-    ekf_node = Node(
-        package='robot_localization',
-        executable='ekf_node',
-        name='ekf_filter_node',
-        output='screen',
-        parameters=[
-            os.path.join(pkg_bme_ros2_navigation, 'config', 'ekf.yaml'),
-            {'use_sim_time': LaunchConfiguration('use_sim_time')},
-             ]
-    )
+    # ekf_node = Node(
+    #     package='robot_localization',
+    #     executable='ekf_node',
+    #     name='ekf_filter_node',
+    #     output='screen',
+    #     parameters=[
+    #         os.path.join(pkg_bme_ros2_navigation, 'config', 'ekf.yaml'),
+    #         {'use_sim_time': LaunchConfiguration('use_sim_time')},
+    #          ]
+    # )
 
     interactive_marker_twist_server_node = Node(
         package='interactive_marker_twist_server',
@@ -208,7 +208,7 @@ def generate_launch_description():
     launchDescriptionObject.add_action(relay_camera_info_node)
     launchDescriptionObject.add_action(robot_state_publisher_node)
     launchDescriptionObject.add_action(trajectory_node)
-    launchDescriptionObject.add_action(ekf_node)
+    # launchDescriptionObject.add_action(ekf_node)
     launchDescriptionObject.add_action(interactive_marker_twist_server_node)
 
     return launchDescriptionObject

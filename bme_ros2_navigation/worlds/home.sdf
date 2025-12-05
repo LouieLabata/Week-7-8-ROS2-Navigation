@@ -1,4 +1,4 @@
-<sdf version='1.10'>
+<sdf version='1.9'>
   <world name='empty'>
     <physics name='8ms' type='ode'>
       <max_step_size>0.008</max_step_size>
