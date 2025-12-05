@@ -75,6 +75,9 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('rviz')),
         parameters=[
             {'use_sim_time': LaunchConfiguration('use_sim_time')},
+            # {'use_sim_time': 'true'},
+
+
         ]
     )
 
@@ -89,7 +92,8 @@ def generate_launch_description():
     localization_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(nav2_localization_launch_path),
         launch_arguments={
-                'use_sim_time': LaunchConfiguration('use_sim_time'),
+                # 'use_sim_time': LaunchConfiguration('use_sim_time'),
+                'use_sim_time' : 'true',
                 'params_file': localization_params_path,
                 'map': map_file_path,
         }.items()
@@ -98,7 +102,8 @@ def generate_launch_description():
     navigation_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(nav2_navigation_launch_path),
         launch_arguments={
-                'use_sim_time': LaunchConfiguration('use_sim_time'),
+                # 'use_sim_time': LaunchConfiguration('use_sim_time'),
+                'use_sim_time' : 'true',
                 'params_file': navigation_params_path,
         }.items()
     )
